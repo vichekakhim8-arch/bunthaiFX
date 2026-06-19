@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-gold-50: #fbf6e3;
+  --color-gold-100: #f5e9b8;
+  --color-gold-200: #ecd788;
+  --color-gold-300: #e6c65c;
+  --color-gold-400: #e6b422;
+  --color-gold-500: #d4a017;
+  --color-gold-600: #b8860b;
+  --color-gold-700: #8f6808;
+  --color-gold-800: #664b06;
+  --color-gold-900: #3d2d04;
+
+  --color-ink-900: #0b1a2e;
+  --color-ink-800: #1a2f44;
+  --color-ink-700: #25405c;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+  color: #0b1a2e;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b8860b, #d4a017);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8f6808;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-border::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #b8860b, #f5d742, #b8860b);
+  background-size: 200% 100%;
+  border-radius: 1rem 1rem 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.shimmer-border:hover::before {
+  opacity: 1;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.1); }
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: floatBlob 12s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fade-in { animation: fadeIn 0.25s ease-out both; }
+.animate-pop-in { animation: popIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+/* Toast */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-in { animation: slideIn 0.3s ease-out both; }
+
+/* Prose for lesson content */
+.prose-custom h2 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: #0b1a2e; margin-bottom: 0.75rem; }
+.prose-custom h3 { font-size: 1.2rem; font-weight: 700; color: #0b1a2e; margin: 1rem 0 0.5rem; }
+.prose-custom p { color: #334155; line-height: 1.8; margin-bottom: 1rem; }
+.prose-custom ul { list-style: disc; padding-left: 1.5rem; color: #334155; line-height: 1.9; }
+.prose-custom li { margin-bottom: 0.35rem; }
+
+/* Page transition */
+.page-enter { animation: fadeUp 0.35s ease-out both; }
